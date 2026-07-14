@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DapurKita | Jelajahi Resep Nusantara</title>
+
+<!-- Bootstrap -->
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<!-- Font Awesome -->
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Animate CSS -->
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     LOADING SCREEN
+========================================== -->
+
+<div id="loading-screen">
+
+<div class="loader"></div>
+
+<h2>DapurKita</h2>
+
+<p>Menyiapkan resep terbaik untukmu...</p>
+
+</div>
+
+<!-- ==========================================
+     NAVBAR
+========================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm fixed-top">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="index.html">
+
+<i class="fa-solid fa-utensils me-2"></i>
+
+DapurKita
+
+</a>
+
+<button
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarMenu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navbarMenu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link active" href="#home">
+
+Beranda
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#featured">
+
+Resep
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#category">
+
+Kategori
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#ingredient">
+
+Bahan
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#country">
+
+Negara
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#favorite">
+
+Favorit
+
+</a>
+
+</li>
+
+</ul>
+
+<button
+class="btn btn-warning ms-lg-3"
+id="darkMode">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- ==========================================
+     HERO
+========================================== -->
+
+<section
+id="home"
+class="hero-section">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<span class="badge bg-success mb-3">
+
+🍽️ Resep Pilihan Setiap Hari
+
+</span>
+
+<h1 class="display-4 fw-bold">
+
+Temukan Inspirasi
+Masakan Favoritmu
+
+</h1>
+
+<p class="lead text-secondary mt-3">
+
+Jelajahi ratusan resep dari berbagai negara,
+lengkap dengan bahan, langkah memasak,
+dan video tutorial yang mudah diikuti.
+
+</p>
+
+<div class="input-group mt-4">
+
+<input
+type="text"
+id="searchInput"
+class="form-control form-control-lg"
+placeholder="Cari nama makanan...">
+
+<button
+class="btn btn-success px-4"
+id="searchBtn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Cari
+
+</button>
+
+</div>
+
+<div class="row text-center mt-5">
+
+<div class="col-4">
+
+<h3 id="recipeCount">
+
+300+
+
+</h3>
+
+<p>Resep</p>
+
+</div>
+
+<div class="col-4">
+
+<h3>
+
+25+
+
+</h3>
+
+<p>Kategori</p>
+
+</div>
+
+<div class="col-4">
+
+<h3>
+
+20+
+
+</h3>
+
+<p>Negara</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img
+src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900"
+alt="Hero"
+class="img-fluid hero-image rounded-4 shadow-lg">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     RESEP PILIHAN HARI INI
+========================================== -->
+
+<section
+id="featured"
+class="py-5">
+
+<div class="container">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+🍽️ Resep Pilihan Hari Ini
+
+</h2>
+
+<p class="text-muted mb-0">
+
+Temukan inspirasi menu lezat yang dipilih secara acak setiap kali halaman dibuka.
+
+</p>
+
+</div>
+
+<button
+class="btn btn-outline-success"
+id="refreshRecipe">
+
+<i class="fa-solid fa-rotate-right me-2"></i>
+
+Muat Ulang
+
+</button>
+
+</div>
+
+<div
+class="row"
+id="featuredRecipe">
+
+<!-- Random Recipe API -->
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     KATEGORI MAKANAN
+========================================== -->
+
+<section
+id="category"
+class="py-5 bg-light">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold">
+
+🥘 Kategori Makanan
+
+</h2>
+
+<p class="text-muted">
+
+Pilih kategori favoritmu untuk melihat berbagai resep.
+
+</p>
+
+</div>
+
+<div
+class="row"
+id="categoryList">
+
+<!-- Category API -->
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     CARI BERDASARKAN BAHAN
+========================================== -->
+
+<section
+id="ingredient"
+class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold">
+
+🥬 Cari Berdasarkan Bahan
+
+</h2>
+
+<p class="text-muted">
+
+Masukkan satu bahan utama, lalu temukan berbagai resep yang menggunakannya.
+
+</p>
+
+</div>
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card border-0 shadow">
+
+<div class="card-body p-4">
+
+<div class="input-group">
+
+<input
+type="text"
+class="form-control form-control-lg"
+id="ingredientInput"
+placeholder="Contoh : Chicken, Beef, Egg, Rice">
+
+<button
+class="btn btn-success px-4"
+id="ingredientBtn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Cari
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div
+class="row mt-5"
+id="ingredientResult">
+
+<!-- Ingredient API -->
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     QUOTE SECTION
+========================================== -->
+
+<section class="newsletter py-5">
+
+<div class="container text-center">
+
+<h2 class="fw-bold">
+
+"Makanan Lezat Dimulai dari Resep yang Tepat."
+
+</h2>
+
+<p class="mt-3 mb-0">
+
+Temukan inspirasi memasak setiap hari bersama DapurKita.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     RESEP BERDASARKAN NEGARA
+========================================== -->
+
+<section
+id="country"
+class="py-5 bg-light">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-success mb-2">
+
+🌍 Dunia Kuliner
+
+</span>
+
+<h2 class="fw-bold">
+
+Resep Berdasarkan Negara
+
+</h2>
+
+<p class="text-muted">
+
+Klik salah satu negara untuk melihat resep khas dari negara tersebut.
+
+</p>
+
+</div>
+
+<div
+class="row"
+id="countryList">
+
+<!-- Country API -->
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     FAVORITE
+========================================== -->
+<section
+id="favorite"
+class="py-5">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+❤️ Resep Favorit
+</h2>
+
+<p class="text-muted">
+Semua resep favorit akan tersimpan otomatis di browser.
+</p>
+
+</div>
+
+<button
+class="btn btn-outline-danger"
+id="clearFavorite">
+
+<i class="fa-solid fa-trash me-2"></i>
+Hapus Semua
+</button>
+</div>
+
+<div 
+class="row"
+id="favorite-container">
+
+<div class="col-12">
+
+<div class="alert alert-light text-center">
+
+<i class="fa-regular fa-heart fa-2x mb-3"></i>
+
+<h5>
+Belum ada resep favorit.
+</h5>
+
+<p class="mb-0">
+Tambahkan resep favorit dengan menekan tombol ❤️ pada kartu resep.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     NEWSLETTER
+========================================== -->
+
+<section class="py-5 bg-success text-white">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h2 class="fw-bold">
+
+Jangan Lewatkan Resep Baru!
+
+</h2>
+
+<p>
+
+Dapatkan inspirasi menu setiap hari langsung dari DapurKita.
+
+</p>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="input-group">
+
+<input
+type="email"
+class="form-control"
+placeholder="Masukkan email">
+
+<button
+class="btn btn-warning">
+
+Berlangganan
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+     SCROLL TO TOP
+========================================== -->
+
+<button
+id="scrollTop"
+class="btn btn-success rounded-circle shadow">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer class="bg-dark text-white pt-5 pb-3">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+
+<h3 class="fw-bold">
+
+🍽️ DapurKita
+
+</h3>
+
+<p>
+
+Website resep makanan modern yang menggunakan
+TheMealDB API sebagai sumber data.
+Temukan berbagai inspirasi masakan dari seluruh dunia.
+
+</p>
+
+</div>
+
+<div class="col-lg-2 mb-4">
+
+<h5>
+
+Menu
+
+</h5>
+
+<ul class="list-unstyled">
+
+<li><a href="#home">Beranda</a></li>
+
+<li><a href="#featured">Resep</a></li>
+
+<li><a href="#category">Kategori</a></li>
+
+<li><a href="#country">Negara</a></li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-3 mb-4">
+
+<h5>
+
+Fitur
+
+</h5>
+
+<ul class="list-unstyled">
+
+<li>Pencarian Resep</li>
+
+<li>Resep Berdasarkan Bahan</li>
+
+<li>Resep Berdasarkan Negara</li>
+
+<li>Favorit</li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-3 mb-4">
+
+<h5>
+
+Ikuti Kami
+
+</h5>
+
+<div class="d-flex gap-3 mt-3">
+
+<a href="#">
+
+<i class="fab fa-facebook fa-2x"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-instagram fa-2x"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-youtube fa-2x"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-tiktok fa-2x"></i>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+
+<p class="mb-0">
+
+© 2026 DapurKita. Dibuat menggunakan Bootstrap 5 & TheMealDB API.
+
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
